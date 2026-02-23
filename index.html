@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบการพยาบาลสุขภาพจิตและจิตเวช ชุดที่ 9 (40 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f5f3ff; /* Violet background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #ddd6fe; /* Violet border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f5f3ff;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-violet-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">สุขภาพจิตและจิตเวช</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-violet-100 opacity-90">ชุดที่ 9 (40 ข้อ)</span>
+                        <span class="bg-violet-500 text-[10px] px-2 py-0.5 rounded-full border border-violet-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-violet-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-violet-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">40</span>
+                </div>
+            </div>
+            <div class="w-full bg-violet-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-violet-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-violet-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-violet-200">
+                    <svg class="w-12 h-12 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-violet-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาล<br><span class="text-violet-600 text-2xl font-bold">สุขภาพจิต ชุด 9</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 40 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-violet-600 text-white font-bold rounded-2xl hover:bg-violet-700 transition-all shadow-xl shadow-violet-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Text -->
+                 <div class="absolute bottom-6 left-0 w-full text-center">
+                    <span class="text-[11px] text-slate-400 font-light">เเบบทดสอบนี้เป็นลิขสิทธิ์ของร้านดอกไม้(เเนวข้อสอบสภาพยาบาล)</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-violet-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-violet-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-slate-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-violet-50 border border-violet-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-violet-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-violet-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-violet-600 text-violet-600 font-bold rounded-xl hover:bg-violet-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-violet-600 text-white font-bold rounded-xl hover:bg-violet-700 transition-all shadow-md shadow-violet-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-violet-500"></div>
+                    <span class="text-violet-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-slate-100 border border-slate-200 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                        <div class="bg-slate-200 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-slate-700 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-600 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-violet-600 text-white font-medium hover:bg-violet-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-violet-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "พยาบาลทักทายและพูดคุยกับผู้ป่วยจำนวนสองครั้งแล้ว แต่ผู้ป่วยยังคงนิ่งเงียบไม่ยอมพูดด้วยอย่างต่อเนื่องทุกวัน เป็นคุณลักษณะของพยาบาลจิตเวชข้อใด",
+                choices: [
+                    { id: 1, text: "จริงใจ (Genuine)" },
+                    { id: 2, text: "สม่ำเสมอ (Consistency)" },
+                    { id: 3, text: "การยอมรับ (Acceptance)" },
+                    { id: 4, text: "ความเข้าใจความรู้สึกของผู้อื่น (Empathy)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> สม่ำเสมอ (Consistency)<br><br><strong>เหตุผล:</strong> สม่ำเสมอ (Consistency) เป็นการใช้ตนเองเป็นเครื่องมือในการสนทนา บำบัดเพื่อให้ผู้ป่วยยอมรับ และไว้วางใจตลอดจนแสดงถึงความตั้งใจ จริงใจที่จะให้การช่วยเหลือ เป็นการแสดงพฤติกรรมการให้ความ สนใจ และพร้อมในการช่วยเหลืออย่างสม่ำเสมอ"
+            },
+            {
+                id: 2,
+                text: "กิจกรรมการพยาบาลในการป้องกันภาวะซึมเศร้าระดับทุติยภูมิ (Secondary Prevention) คือข้อใด",
+                choices: [
+                    { id: 1, text: "คัดกรองโรคซึมเศร้าในผู้ป่วยโรคเรื้อรังที่บ้าน" },
+                    { id: 2, text: "จัดเสียงตามสายให้ความรู้เรื่องภาวะซึมเศร้าในชุมชน" },
+                    { id: 3, text: "ประชุมผู้นำชุมชนให้ความรู้ในการป้องกันภาวะซึมเศร้า" },
+                    { id: 4, text: "จัดกลุ่มบำบัดให้ผู้ป่วยที่เคยรับการรักษาอาการซึมเศร้าในชุมชน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> คัดกรองโรคซึมเศร้าในผู้ป่วยโรคเรื้อรังที่บ้าน<br><br><strong>เหตุผล:</strong> การป้องกันทุติยภูมิเป้าหมายเพื่อลดระยะเวลาของการเจ็บป่วย ดำเนินการค้นหาและคัดกรองบุคคลที่ มีความเสี่ยงต่อการเกิดโรคทางจิต เวชได้อย่างเฉพาะเจาะจงและรวดเร็วมากขึ้น"
+            },
+            {
+                id: 3,
+                text: "บทบาทกึ่งอิสระในการดูแลผู้ป่วยจิตเวชที่มีอาการนอนไม่หลับ เดินไปมาในตอนกลางคืน คือข้อใด",
+                choices: [
+                    { id: 1, text: "จัดสิ่งแวดล้อมที่เอื้อต่อการพักผ่อน" },
+                    { id: 2, text: "ดูแลให้ผู้ป่วยสวดมนต์นั่งสมาธิก่อนนอน" },
+                    { id: 3, text: "พิจารณาให้ยานอนหลับตามแผนการรักษาเมื่อผู้ป่วยนอนไม่หลับ" },
+                    { id: 4, text: "เปิดโอกาสให้ผู้ป่วยระบายความรู้สึกถึงสาเหตุของการนอนไม่หลับ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> พิจารณาให้ยานอนหลับตามแผนการรักษาเมื่อผู้ป่วยนอนไม่หลับ<br><br><strong>เหตุผล:</strong> บทบาทกึ่งอิสระของพยาบาลจิตเวช พยาบาลสามารถพิจารณาให้ผู้ป่วย ได้รับยาตามแผนการรักษา เมื่อผู้ป่วยมีอาการ"
+            },
+            {
+                id: 4,
+                text: "ผู้ป่วยโรคซึมเศร้าเข้ารับการรักษาในโรงพยาบาล จำนวน 5 ครั้ง ใน 1 ปี ยังคงแยกตัว ซึม ไม่พูดคุย รับประทานอาหารได้น้อย การพยาบาลตามบทบาทพยาบาลจิตเวชขั้นสูง คือข้อใด",
+                choices: [
+                    { id: 1, text: "กระตุ้นให้ผู้ป่วยได้ระบายความรู้สึก" },
+                    { id: 2, text: "จัดให้ผู้ป่วยเข้าร่วมกลุ่มเสริมแรงจูงใจ" },
+                    { id: 3, text: "ให้คำปรึกษาแก่ทีมพยาบาลในการวางแผนการดูแลผู้ป่วย" },
+                    { id: 4, text: "ประสานความร่วมมือกับทีมพยาบาลในการช่วยกันดูแลผู้ป่วย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> ให้คำปรึกษาแก่ทีมพยาบาลในการวางแผนการดูแลผู้ป่วย<br><br><strong>เหตุผล:</strong> บทบาทพยาบาลจิตเวชขั้นสูง (Advanced Practice Nurse : APN) ที่สภาการพยาบาลกำหนด ประกอบด้วย 9 สมรรถนะหลัก โดยการให้คำปรึกษาแก่ทีมพยาบาลในการวางแผนการดูแลผู้ป่วย เป็น สมรรถนะที่ 5 คือ มีความสามารถในการให้คำปรึกษาทางคลินิกในการดูแล ผู้ป่วยหรือผู้ใช้บริการกลุมเปา หมายที่ตนเองเชี่ยวชาญ (Consultation)"
+            },
+            {
+                id: 5,
+                text: "หญิงไทยอายุ 62 ปี หลังจากสามีเสียชีวิต 8 เดือน มีอาการอ่อนเพลีย รับประทานอาหารน้อย เหม่อลอย ลืมง่าย ไม่อยากทำอะไร ตื่นกลางดึก ควรเลือกใช้แบบประเมินข้อใด",
+                choices: [
+                    { id: 1, text: "แบบคัดกรองโรคซึมเศร้า" },
+                    { id: 2, text: "แบบประเมินความเครียด" },
+                    { id: 3, text: "แบบประเมินความวิตกกังวล" },
+                    { id: 4, text: "แบบประเมินภาวะสมองเสื่อม" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> แบบคัดกรองโรคซึมเศร้า<br><br><strong>เหตุผล:</strong> จากสถานการณ์แสดงถึงความผิดปกติทางด้านความคิด อารมณ์ และ พฤติกรรมที่เกิดจากการสูญเสีย เป็นแนวโน้มของการเกิดโรคซึมเศร้า การใช้แบบคัดกรองโรคซึมเศร้า 20 จึงจะเหมาะสมกับผู้ป่วยรายนี้"
+            },
+            {
+                id: 6,
+                text: "ผู้ป่วยจิตเวชถูกส่งมารับการรักษาซ้ำ มีประวัติทำร้ายร่างกายผู้อื่น มีฐานะยากจน ไม่มีอาชีพ ขาดผู้ดูแล รับประทานยาไม่ต่อเนื่อง การวางแผนจำหน่ายผู้ป่วยที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ประสานสำนักงานจัดหางานเพื่อฝึกอาชีพ" },
+                    { id: 2, text: "ประสานกับทีมสหวิชาชีพเพื่อให้การช่วยเหลือ" },
+                    { id: 3, text: "ประสานกับองค์การบริหารส่วนตำบลเพื่อขึ้นทะเบียนผู้พิการทางจิต" },
+                    { id: 4, text: "ประสานโรงพยาบาลส่งเสริมสุขภาพตำบลเพื่อดูแลเรื่องการรับประทานยา" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ประสานกับทีมสหวิชาชีพเพื่อให้การช่วยเหลือ<br><br><strong>เหตุผล:</strong> ผู้ป่วยมีความซับซ้อนของปัญหาหลายด้าน จึงต้องอาศัยหน่วยงาน บุคลากรที่เกี่ยวข้องร่วมกันวางแผน ให้การช่วยเหลือให้ครอบคลุมทุกด้าน จึงจะสามารถให้การช่วยเหลือผู้ป่วยได้อย่างมีประสิทธิภาพและป้องกัน การกลับมาเป็นซ้ำ"
+            },
+            {
+                id: 7,
+                text: "ตามพระราชบัญญัติสุขภาพจิต พ.ศ. 2551 บุคคลที่มีความผิดปกติทางจิตซึ่งต้องใช้การบังคับให้เข้ารับการบำบัดรักษา คือข้อใด",
+                choices: [
+                    { id: 1, text: "โรคจิตเภท ขาดยามา 1 เดือน ยังไปรับจ้างทำงานบ้านให้กับคนในชุมชน" },
+                    { id: 2, text: "ใช้ยาบ้าเป็นประจำมีอาการคลุ้มคลั่ง ขู่ฆ่าคนในครอบครัว แม่นำตัวส่งโรงพยาบาล" },
+                    { id: 3, text: "ดื่มเหล้าเป็นประจำมีอาการหูแว่ว ญาติมาขอคำปรึกษาที่โรงพยาบาลส่งเสริมสุขภาพตำบล" },
+                    { id: 4, text: "มีอาการหวาดระแวง วิ่งหนี ปีนขึ้นเสาสัญญาณ ไม่ทราบว่าใครเป็นญาติหรือคนในครอบครัว" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> มีอาการหวาดระแวง วิ่งหนี ปีนขึ้นเสาสัญญาณ ไม่ทราบว่าใครเป็นญาติหรือคนในครอบครัว<br><br><strong>เหตุผล:</strong> พระราชบัญญัติสุขภาพจิต พ.ศ. 2551 ตามความมาตรา 23 ผู้ใดพบ บุคคลซึ่งมีพฤติการณ อันนาเชื่อวาบุคคลนั้นมีลักษณะตามมาตรา 22 ให แจ้งตอพนักงานเจ้าหน้าที่ พนักงานฝายปกครองหรือตำรวจ โดยไม่ชักช้า มาตรา 26 ในกรณีฉุกเฉิน เมื่อพนักงานเจ้าหน้าที่ พนักงาน ฝายปก ครองหรือตำรวจได รับแจ้ง ตามมาตรา 23 หรือพบบุคคลซึ่งมีพฤติการณ อันนาเชื่อวาบุคคลนั้นเป็นบุคคลที่มีความผิดปกติทางจิตซึ่งมี ภาวะ อันตรายและเป็นอันตรายที่ใกลจะถึง ใหมีอำนาจนำตัวบุคคลนั้นหรือเข้า ไปในสถานที่ใด ๆ เพื่อนำตัว บุคคลนั้นสงสถานพยาบาลของรัฐหรือสถาน บำบัดรักษาซึ่งอยู่ใกลโดยไม่ชักช้าเพื่อรับการตรวจวินิจฉัยและ ประเมิน อาการเบื้องต้น"
+            },
+            {
+                id: 8,
+                text: "ผู้ป่วยหญิงอายุ 20 ปี ทำงานเป็นพริตตี้ เมื่อ 1 เดือนก่อน ซื้อยาลดน้ำหนักมารับประทาน โดยเพื่อนแนะนำ มารดาเตือนก็ไม่เชื่อฟัง ปัจจุบันมีอาการหลงผิด หูแว่ว ปัจจัยปกป้อง (Protective Factor) ตรงกับข้อใด",
+                choices: [
+                    { id: 1, text: "อายุ 20 ปี ทำงานเป็นพริตตี้" },
+                    { id: 2, text: "รับประทานยาลดน้ำหนักมา 1 เดือน" },
+                    { id: 3, text: "เพื่อนแนะนำให้รับประทานยาลดน้ำหนัก" },
+                    { id: 4, text: "มารดาเตือนเรื่องการรับประทานยาลดน้ำหนัก" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> มารดาเตือนเรื่องการรับประทานยาลดน้ำหนัก<br><br><strong>เหตุผล:</strong> ปัจจัยปกป้อง (Protective Factor) คือ ปัจจัยที่ปกป้องและสนับสนุนให้ ผู้ป่วยยอมรับและปรับตัวต่อ ปัญหา"
+            },
+            {
+                id: 9,
+                text: "เด็กหญิงอายุ 10 ปี มารดาพามาตรวจด้วยปัญหาด้านการเรียน ทำของหายบ่อย ไม่ส่งการบ้านเพราะทำไม่เสร็จ จำและทำตามที่ครูสั่งได้ไม่ครบ เป็นความผิดปกติข้อใด",
+                choices: [
+                    { id: 1, text: "Agitation" },
+                    { id: 2, text: "Impulsive" },
+                    { id: 3, text: "Inattention" },
+                    { id: 4, text: "Hyperactivity" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> Inattention<br><br><strong>เหตุผล:</strong> จากอาการผู้ป่วยจะเข้ากับอาการไม่มีสมาธิ (Inattention) คือ มักมี อาการไม่มีสมาธิ ทำการบ้านไม่ เสร็จ บางครั้งก็ลืมทำ เมื่อครูสั่งงานมักจำ และทำตามได้ไม่ครบตามที่สั่ง ทำของหายบ่อย"
+            },
+            {
+                id: 10,
+                text: "ผู้ป่วยจิตเวชมีอาการเดินไปเดินมาตลอดเวลา ได้ยินเสียงมาบอกว่าจะมีขโมยมาขึ้นบ้าน ห้ามหลับเด็ดขาด เป็นความผิดปกติข้อใด",
+                choices: [
+                    { id: 1, text: "ความจำ (Memory)" },
+                    { id: 2, text: "การรับรู้ (Perception)" },
+                    { id: 3, text: "ความหยั่งรู้ในตนเอง (Insight)" },
+                    { id: 4, text: "การรับรู้วัน เวลา สถานที่ บุคคล (Orientation)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> การรับรู้ (Perception)<br><br><strong>เหตุผล:</strong> ประเมินสภาพจิตพบว่าผู้ป่วยมีความผิดปกติด้านการรับรู้ ที่แสดงถึง ภาวะประสาทหลอน (Hallucination)"
+            },
+            {
+                id: 11,
+                text: "ผู้ป่วยมาโรงพยาบาลด้วยอาการเอะอะโวยวาย เห็นภาพยมทูต กลัวจะถูกเอาชีวิต ญาตินำส่งโรงพยาบาล คำถามเพื่อประเมินการหยั่งรู้ที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "“คุณมองเห็นอะไร”" },
+                    { id: 2, text: "“ขณะนี้คุณอยู่ที่ไหน”" },
+                    { id: 3, text: "“ใครจะมาเอาชีวิตคุณ”" },
+                    { id: 4, text: "“คุณเป็นอะไรจึงมาโรงพยาบาล”" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> “คุณเป็นอะไรจึงมาโรงพยาบาล”<br><br><strong>เหตุผล:</strong> ผู้ป่วยที่มีความผิดปกติด้านการหยั่งรู้ในตนเอง (Insight) เป็น ความสามารถของผู้ป่วยที่จะตระหนัก และเข้าใจว่าตนเองมีปัญหาหรือมี ความเจ็บป่วย"
+            },
+            {
+                id: 12,
+                text: "หญิงวัยผู้ใหญ่ ขณะสนทนาเพื่อการบำบัด บอกว่า “ตัวเองไม่เก่ง ไม่ดีเหมือนเพื่อนๆ ในกลุ่มเดียวกัน ทั้งการเรียน การพูดคุย หน้าตา ไม่เป็นที่ภาคภูมิใจของพ่อแม่” ตามทฤษฎีจิตวิเคราะห์ การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้ระบายสิ่งที่คับข้องใจอย่างอิสระ" },
+                    { id: 2, text: "ให้ทำกิจกรรมกลุ่มที่มีสัมพันธภาพกับผู้อื่น" },
+                    { id: 3, text: "ให้คำชมเชยเมื่อสามารถค้นหาข้อดีของตนเองได้" },
+                    { id: 4, text: "ให้ทำกิจกรรมที่ใช้เวลาสั้นๆ และเห็นความสำเร็จ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> ให้ระบายสิ่งที่คับข้องใจอย่างอิสระ<br><br><strong>เหตุผล:</strong> แนวคิดทฤษฎีจิตวิเคราะห์เชื่อว่า บุคคลจะเก็บกดความคิดด้านลบไว้ใน ระดับจิตไร้สำนึก ดังนั้น แนวทางการพยาบาลควรให้ผู้ป่วยระบายสิ่ง เก็บกดความคิดด้านลบไว้ออกมาเพื่อลดความกดดัน"
+            },
+            {
+                id: 13,
+                text: "เด็กชายมีพฤติกรรมติดเกมส์ ไม่สนใจทำการบ้าน เมื่อตักเตือนก็จะหงุดหงิดและตะคอกใส่ ตามทฤษฎีพฤติกรรมนิยม การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "วิเคราะห์หาสาเหตุการติดเกมส์ร่วมกับผู้ปกครอง" },
+                    { id: 2, text: "ให้ความรู้เกี่ยวกับการดูแลเด็กที่มีพฤติกรรมติดเกมส์" },
+                    { id: 3, text: "เบี่ยงเบนความสนใจโดยให้ทำกิจกรรมร่วมกับครอบครัว" },
+                    { id: 4, text: "ให้ผู้ปกครองทำข้อตกลงโดยให้เด็กเล่นเกมส์ได้หลังทำการบ้านเสร็จ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> ให้ผู้ปกครองทำข้อตกลงโดยให้เด็กเล่นเกมส์ได้หลังทำการบ้านเสร็จ<br><br><strong>เหตุผล:</strong> ทฤษฎีพฤติกรรมนิยม เน้นการปรับเปลี่ยนพฤติกรรมโดยการเรียนรู้ผ่าน ผลที่เกิดขึ้นจากการกระทำ (Operant conditioning) หากบุคคลแสดง พฤติกรรมใดแล้วพึงพอใจ ผลที่ได้รับคือการเสริมแรงทางบวก หรือการ สามารถถอดถอนสิ่งเร้าที่ไม่พึงพอใจ ซึ่งเป็นการเสริมแรงทางลบและ ส่งผลให้มีการลดหรือยุติการ แสดงพฤติกรรมนั้น"
+            },
+            {
+                id: 14,
+                text: "ผู้ป่วยที่มีอารมณ์เปลี่ยนแปลงง่าย เห็นภาพหลอน หงุดหงิด ทำร้ายคนรอบข้าง ก่อนจำหน่ายพยาบาลแนะนำญาติให้ดูแลเรื่องการงดดื่มกาแฟ และเลิกสูบบุหรี่ เป็นการดูแลผู้ป่วยตามทฤษฎีใด",
+                choices: [
+                    { id: 1, text: "มนุษยนิยม" },
+                    { id: 2, text: "พฤติกรรมนิยม" },
+                    { id: 3, text: "การพยาบาลของรอย" },
+                    { id: 4, text: "ชีวภาพทางการแพทย์" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> ชีวภาพทางการแพทย์<br><br><strong>เหตุผล:</strong> สารเคมีในบุหรี่ และกาแฟ มีผลต่อสารสื่อประสาทในสมองส่งผลต่อ ความผิดปกติด้านความคิด อารมณ์ และพฤติกรรม ตรงตามแนวคิด ทฤษฎีชีวภาพทางการแพทย์"
+            },
+            {
+                id: 15,
+                text: "ผู้ป่วยซึมเศร้าคิดลบกับทุกเหตุการณ์ รู้สึกผิดที่ไม่สามารถเรียนแพทย์ตามที่ครอบครัวคาดหวังได้ ตามทฤษฎีปัญญานิยม การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "แนะนำให้ค้นหาศักยภาพของตนเอง" },
+                    { id: 2, text: "แนะนำการออกกำลังกายและหางานอดิเรกทำ" },
+                    { id: 3, text: "สอนและให้ประเมินความคิดด้านลบของตนเอง" },
+                    { id: 4, text: "กระตุ้นให้ผู้ป่วยพูดระบายความคิด ความรู้สึกที่เกิดขึ้น" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> สอนและให้ประเมินความคิดด้านลบของตนเอง<br><br><strong>เหตุผล:</strong> ทฤษฎีปัญญานิยม อธิบายว่าความคิดอัตโนมัติทางลบเป็นสาเหตุสำคัญ ของอาการซึมเศร้าและการ บันทึกเหตุการณ์ความคิด อารมณ์ในแต่ละวัน เป็นเทคนิคหนึ่งในทฤษฎีปัญญานิยม จึงต้องสอนและให้ผู้ป่วย ประเมิน ความคิดด้านลบของตนเอง"
+            },
+            {
+                id: 16,
+                text: "ผู้ป่วยมีพฤติกรรมแยกตัว นั่งเหม่อลอย ไม่ดูแลตนเอง ไม่อยากเข้าร่วมกิจกรรมของหอผู้ป่วย ตามทฤษฎีการพยาบาลของเพลบพลาว การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้คำชมเชยเมื่อผู้ป่วยสามารถดูแลตนเองได้" },
+                    { id: 2, text: "ให้ผู้ป่วยดูแลตนเอง อาบน้ำทำความสะอาดร่างกาย" },
+                    { id: 3, text: "พูดคุยสร้างสัมพันธภาพเพื่อการบำบัดด้วยท่าทีเป็นมิตร" },
+                    { id: 4, text: "ส่งเสริมให้ผู้ป่วยปรับตัวต่อสิ่งแวดล้อมใหม่ในโรงพยาบาล" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> พูดคุยสร้างสัมพันธภาพเพื่อการบำบัดด้วยท่าทีเป็นมิตร<br><br><strong>เหตุผล:</strong> ทฤษฎีการพยาบาลของเพลบพลาว เน้นสัมพันธภาพเชิงบำบัดระหว่าง พยาบาลและผู้ป่วย และ บทบาทของพยาบาลในสัมพันธภาพเชิงบำบัด"
+            },
+            {
+                id: 17,
+                text: "ผู้ป่วยมีอาการซึมเศร้า แยกตัวมา 1 สัปดาห์ นอนไม่หลับ บ่นอยากตายเพื่อหนีจากปัญหา ภายหลังจากภรรยาขอหย่า ตามแนวคิดทฤษฎีการพยาบาลของรอย ข้อวินิจฉัยทางการพยาบาลที่ถูกต้อง คือข้อใด",
+                choices: [
+                    { id: 1, text: "เสี่ยงต่อการฆ่าตัวตาย เนื่องจากการปรับตัวไม่เหมาะสม" },
+                    { id: 2, text: "มีภาวะซึมเศร้า เนื่องจากขาดเป้าหมายในการดำเนินชีวิต" },
+                    { id: 3, text: "มีสัมพันธภาพบกพร่อง เนื่องจากการเผชิญปัญหาไม่เหมาะสม" },
+                    { id: 4, text: "เสี่ยงต่อการฆ่าตัวตาย เนื่องจากการเปลี่ยนแปลงชีวิตในภาวะวิกฤต" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> เสี่ยงต่อการฆ่าตัวตาย เนื่องจากการปรับตัวไม่เหมาะสม<br><br><strong>เหตุผล:</strong> แนวคิดทฤษฎีการพยาบาลของรอย เชื่อว่าบุคคลที่มีสุขภาพจิตดี คือบุคคลที่ สามารถปรับตัวกับสิ่งเร้า ได้ มีแนวคิดพื้นฐานว่าบุคคลเป็นสิ่งมีชีวิตที่ประกอบไป ด้วยชีวภาพ จิตใจ สังคม รวมกันเป็นระบบและมีการ ปรับตัวต่อสิ่งเร้าหรือ สิ่งแวดล้อมที่ปรับตัวตลอดเวลา"
+            },
+            {
+                id: 18,
+                text: "ผู้ป่วยพูดเสียงดังว่า “คุณโกหก ไม่มีจรรยาบรรณเลย สัญญาว่าจะตามญาติให้ ก็ไม่เห็นญาติจะมารับฉันสักที” คำพูดที่แสดงถึงการใช้ตนเองเพื่อการบำบัด (Therapeutic use of self) คือข้อใด",
+                choices: [
+                    { id: 1, text: "“ดิฉันเข้าใจค่ะว่าคุณกำลังโกรธ”" },
+                    { id: 2, text: "“ดิฉันจะพยายามติดต่อญาติให้คุณอีกครั้ง”" },
+                    { id: 3, text: "“ญาติอาจจะติดธุระจึงไม่สามารถมารับคุณได้”" },
+                    { id: 4, text: "“ดิฉันจะคุยกับคุณอีกครั้งเมื่อคุณสามารถระงับอารมณ์ได้”" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> “ดิฉันเข้าใจค่ะว่าคุณกำลังโกรธ”<br><br><strong>เหตุผล:</strong> พยาบาลจิตเวชต้องใช้ตนเองเป็นเครื่องมือสำคัญในการช่วยให้ผู้ป่วยเกิด การตระหนักในตนเอง ยอมรับตนเอง เกิดการเปลี่ยนแปลงความคิด ความรู้สึก และพฤติกรรม มีการเผชิญปัญหาที่เหมาะสมสามารถ สร้าง สัมพันธภาพกับผู้อื่นได้"
+            },
+            {
+                id: 19,
+                text: "ผู้ป่วยบอกกับพยาบาลว่า “ไม่ต้องมาสนใจฉัน ฉันไม่ชอบคุยกับใคร ถ้าคุณอยากคุยก็ไปคุยกับคนอื่น” แสดงถึงการสร้างสัมพันธภาพเพื่อการบำบัดในระยะใด",
+                choices: [
+                    { id: 1, text: "ระยะก่อนการสนทนา (Pre-Initiating phase)" },
+                    { id: 2, text: "ระยะเริ่มต้นการสนทนา (Initiating phase)" },
+                    { id: 3, text: "ระยะดำเนินการสนทนา (Working phase)" },
+                    { id: 4, text: "ระยะสิ้นสุดการสนทนา (Terminating phase)" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ระยะเริ่มต้นการสนทนา (Initiating phase)<br><br><strong>เหตุผล:</strong> ระยะเริ่มต้นการสนทนา (Initial phase) เป็นระยะที่พยาบาล และผู้ป่วย ทำความรู้จักคุ้นเคยกัน เพื่อ สร้างความไว้วางใจในตัวพยาบาลลดความ วิตกกังวลที่เกิดขึ้นทั้งต่อตัวพยาบาลและตัวผู้ป่วย รวมทั้งการ วางแผนใน การสิ้นสุดสัมพันธภาพ อาจพบการปฏิเสธ การทดสอบความจริงใจจาก ผู้ป่วยได้"
+            },
+            {
+                id: 20,
+                text: "ขณะสนทนากับผู้ป่วยได้ 10 นาที ผู้ป่วยลุกขึ้น และบอกว่า “ไม่อยากคุยแล้ว” การสนทนาที่เหมาะสมคือข้อใด",
+                choices: [
+                    { id: 1, text: "“ดิฉันขอเวลาในการคุยต่ออีก 5 นาที”" },
+                    { id: 2, text: "“คุณมีเหตุผลอะไรที่ทำให้ไม่อยากคุยต่อ”" },
+                    { id: 3, text: "“เราตกลงกันว่าจะคุยกันครั้งละ 30 นาที”" },
+                    { id: 4, text: "“คุณคงไม่พร้อม พรุ่งนี้เราค่อยคุยกันใหม่”" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> “เราตกลงกันว่าจะคุยกันครั้งละ 30 นาที”<br><br><strong>เหตุผล:</strong> การแก้ไขปัญหาในระยะเริ่มแรก (initial phase) พยาบาลควรแสดง ความจริงใจ ไม่ตำหนิหรือต่อว่า ในการกระทำของผู้ป่วย แต่ควรทบทวน กติกาหรือข้อตกลงในการสนทนาเพื่อให้ผู้ป่วยเข้าใจและดำเนินการ สนทนาอย่างต่อเนื่อง"
+            },
+            {
+                id: 21,
+                text: "ผู้ป่วย : “ฉันโกรธเขามากจนอยากจะเลิกกับเขา แต่ที่ผ่านมาความดีเขาก็มีเยอะ ฉันตัดสินใจไม่ถูกจริงๆ”<br><br>พยาบาล : “คุณกำลังรู้สึกสับสน และยังไม่พร้อมที่จะตัดสินใจ” พยาบาลใช้เทคนิคการสื่อสารเพื่อการบำบัดในข้อใด",
+                choices: [
+                    { id: 1, text: "การขอความกระจ่าง (Clarifying)" },
+                    { id: 2, text: "การตรวจสอบความเข้าใจ (Validating)" },
+                    { id: 3, text: "การค้นหารายละเอียดของปัญหา (Exploring)" },
+                    { id: 4, text: "การสะท้อนความรู้สึก (Reflecting of feeling)" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> การสะท้อนความรู้สึก (Reflecting of feeling)<br><br><strong>เหตุผล:</strong> คุณกำลังรู้สึกสับสน และยังไม่พร้อมที่จะตัดสินใจ” เป็นการสะท้อนให้ ผู้ป่วยเข้าใจความรู้สึกที่เป็น ปัญหาในขณะนี้ ซึ่งเป็นวัตถุประสงค์ของ Reflecting of feeling"
+            },
+            {
+                id: 22,
+                text: "ผู้ป่วย : “ผมอึดอัด ไม่มีใครฟังผมเลย ไม่มีใครรักผมเลย”<br><br>เพื่อให้เกิดความเข้าใจตรงกันพยาบาลควรพูดด้วยประโยคในข้อใด",
+                choices: [
+                    { id: 1, text: "“คุณต้องการให้ทุกคนเข้าใจคุณ”" },
+                    { id: 2, text: "“ใครคือคนที่คุณคิดว่าเขาไม่รักคุณ”" },
+                    { id: 3, text: "“เรื่องอะไรที่คุณอยากให้ทุกคนฟังคุณ”" },
+                    { id: 4, text: "“คุณคงรู้สึกอึดอัดมากใช้ไหมที่ไม่มีใครฟังคุณ”" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> “คุณคงรู้สึกอึดอัดมากใช่ไหมที่ไม่มีใครฟังคุณ”<br><br><strong>เหตุผล:</strong> เพราะว่าการตรวจสอบความเข้าใจตรงกัน (Validating or seeking consensual validating) เป็น การตรวจสอบความเข้าใจของพยาบาลว่าตรงกับ ความรู้สึก หรือสิ่งที่ผู้ป่วยต้องการจะสื่อสารกับพยาบาล หรือไม่"
+            },
+            {
+                id: 23,
+                text: "ผู้ป่วย : “ตั้งแต่มาอยู่โรงพยาบาลยังไม่มีใครมาเยี่ยมเลย” แล้วหยุดชะงักไป พร้อมแสดงสีหน้าเศร้า<br><br>พยาบาลควรพูดด้วยประโยคในข้อใด",
+                choices: [
+                    { id: 1, text: "“ดิฉันฟังอยู่ เล่าต่อสิคะ”" },
+                    { id: 2, text: "“คุณรู้สึกอย่างไรที่ไม่มีใครมาเยี่ยม”" },
+                    { id: 3, text: "“หากมีอะไรให้ช่วยสามารถบอกได้”" },
+                    { id: 4, text: "“เรื่องนี้น่าสนใจ เราจะคุยเรื่องนี้กัน”" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> “ดิฉันฟังอยู่ เล่าต่อสิคะ”<br><br><strong>เหตุผล:</strong> การกระตุ้นให้พูดต่อ (Giving general lead) เป็นเทคนิคที่กระตุ้นให้ ผู้ป่วยพยายามเล่าเรื่องราวหรือ ความรู้สึกของตนเองจากที่ หยุดชะงักไป"
+            },
+            {
+                id: 24,
+                text: "ผู้ป่วย : “เพื่อนชวนเสพยา ผมเลยลองเสพ แม่โกรธมาก ทะเลาะกันบ่อย ผมไม่อยากเป็นแบบนี้หรอกมันบาป”<br><br>พยาบาลควรพูดด้วยประโยคในข้อใด",
+                choices: [
+                    { id: 1, text: "“คุณรู้สึกผิดที่ทะเลาะกับแม่”" },
+                    { id: 2, text: "“คุณเสพยาเพราะคึกคะนองตามเพื่อน”" },
+                    { id: 3, text: "“ผมไม่อยากเป็นแบบนี้หมายความว่าอะไรคะ\"" },
+                    { id: 4, text: "“นอกจากเรื่องยาแล้วมีเรื่องอะไรที่ทำให้ทะเลาะกับแม่ไหมคะ”" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> “คุณรู้สึกผิดที่ทะเลาะกับแม่”<br><br><strong>เหตุผล:</strong> การสะท้อนความคิด ความรู้สึก (Reflecting) เป็นการใช้คำพูดสะท้อน ความคิด ความรู้สึกของผู้ป่วย ต่อสิ่งที่ผู้ป่วยพูด แสดงให้เห็น ว่าพยาบาล เข้าใจความคิด ความรู้สึกของผู้ป่วย"
+            },
+            {
+                id: 25,
+                text: "ผู้ป่วยพูดว่า “หากผมเปลี่ยนชีวิตได้ ผมอยากเปลี่ยน” เพื่อให้เกิดความเข้าใจและชัดเจนในการพูดมากขึ้น คำพูดที่เหมาะสมของพยาบาล คือข้อใด",
+                choices: [
+                    { id: 1, text: "“อะไรที่ทำให้คุณอยากเปลี่ยนชีวิต”" },
+                    { id: 2, text: "“คุณต้องการเปลี่ยนชีวิตของตนเอง”" },
+                    { id: 3, text: "“การเปลี่ยนชีวิตที่คุณพูดหมายถึงอะไร”" },
+                    { id: 4, text: "“หากเปลี่ยนชีวิตแล้ว คิดว่าอะไรจะดีขึ้นบ้าง”" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> การเปลี่ยนชีวิตที่คุณพูดหมายถึงอะไร<br><br><strong>เหตุผล:</strong> การขอความกระจ่าง (Clarification) เป็นการขอคำอธิบายให้เกิดความชัดเจน หรือกระจ่างชัดเมื่อ พยาบาลไม่เข้าใจความหมายในคำพูดของผู้ป่วย"
+            },
+            {
+                id: 26,
+                text: "ขณะสนทนาเพื่อการบำบัดกับผู้ป่วยจิตเวชสูงอายุที่ญาติทิ้งให้อยู่โรงพยาบาล พยาบาลรู้สึกคิดถึงพ่อที่ป่วยอยู่บ้านตามลำพัง จึงสนใจดูแลผู้ป่วยเป็นพิเศษ เป็นการแสดงออกที่ตรงกับข้อใด",
+                choices: [
+                    { id: 1, text: "Sympathy" },
+                    { id: 2, text: "Transference" },
+                    { id: 3, text: "Understanding" },
+                    { id: 4, text: "Counter transference" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> Counter transference<br><br><strong>เหตุผล:</strong> Counter transference คือ เป็นการตอบสนองพฤติกรรมและอารมณ์ของ พยาบาลที่มีต่อผู้ป่วย เหมือนผู้ป่วยเป็นบุคคลสำคัญในอดีตหรืออาจจะเนื่องจาก การถ่ายโยงความรู้สึกของผู้ป่วยมาที่พยาบาล (Transference)"
+            },
+            {
+                id: 27,
+                text: "ในระยะเริ่มแรกของการสร้างสัมพันธภาพเพื่อการบำบัด ผู้ป่วยมาช้ากว่าเวลาที่นัดหมาย ทั้งที่ไม่ได้ทำกิจกรรมอื่น พยาบาลควรปฏิบัติตามข้อใด",
+                choices: [
+                    { id: 1, text: "พูดคุยค้นหาสาเหตุของการมาช้า" },
+                    { id: 2, text: "ทบทวนวัตถุประสงค์ของการสนทนา" },
+                    { id: 3, text: "สะท้อนพฤติกรรมการมาช้าของผู้ป่วย" },
+                    { id: 4, text: "ยอมรับและดำเนินการสนทนาตามปกติ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> พูดคุยค้นหาสาเหตุของการมาช้า<br><br><strong>เหตุผล:</strong> พยาบาลต้องค้นหาสาเหตุของการที่ผู้ป่วยมาช้า การแก้ปัญหาที่เกิดขึ้น ในระยะเริ่มต้นจะนำไปสู่การ สร้างความไว้วางใจ เป็นการแสดงถึงความ ใส่ใจที่พยาบาลมีต่อผู้ป่วย"
+            },
+            {
+                id: 28,
+                text: "ผู้ป่วย “คุณพยาบาลมีแฟนหรือยังครับ ผมรู้สึกรักคุณตั้งแต่เจอกันวันแรก” คำตอบที่เหมาะสมของพยาบาล คือข้อใด",
+                choices: [
+                    { id: 1, text: "“คุณอยากรู้เรื่องส่วนตัวของฉัน”" },
+                    { id: 2, text: "“วันนี้เราจะคุยเกี่ยวกับเรื่องที่คุณไม่สบายใจ”" },
+                    { id: 3, text: "“แต่งงานแล้วค่ะ เรามาคุยเรื่องของคุณต่อดีกว่า”" },
+                    { id: 4, text: "“ขออนุญาตไม่ตอบเรื่องส่วนตัวจะทำให้เสียเวลา”" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> “แต่งงานแล้วค่ะ เรามาคุยเรื่องของคุณต่อดีกว่า”<br><br><strong>เหตุผล:</strong> ในระยะแรกผู้ป่วยอาจมีการทดสอบโดยการสนใจที่จะรู้จักเรื่องราวของ พยาบาลซึ่งหลักการคือ ควร ตอบสั้นๆ ตามข้อมูลที่เป็นจริง และเข้าสู่การ สนทนาเพื่อการบำบัดในประเด็นปัญหาของผู้ป่วย และไม่ควร ปฏิเสธ ควร เคารพความคิด และความรู้สึกของผู้ป่วย"
+            },
+            {
+                id: 29,
+                text: "ขณะนำเสนอผลงานวิจัยหน้าชั้นเรียน นักศึกษามีอาการใจสั่น เหงื่อออก มือเย็น พูดเร็วจนฟังไม่รู้เรื่อง ตอบคำถามอาจารย์ไม่ได้ ฟังคำถามไม่เข้าใจต้องถามซ้ำ แสดงถึงความวิตกกังวลระดับใด",
+                choices: [
+                    { id: 1, text: "Mild anxiety" },
+                    { id: 2, text: "Moderate anxiety" },
+                    { id: 3, text: "Severe anxiety" },
+                    { id: 4, text: "Panic anxiety" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> Severe anxiety<br><br><strong>เหตุผล:</strong> ความวิตกกังวลระดับรุนแรง (Severe anxiety) ส่งผลให้การรับรู้ทุกเรื่อง แคบลงอย่างมากจนหมกมุ่น ทำให้สนใจเฉพาะรายละเอียดหรือเลือก สนใจเฉพาะบางเรื่อง จึงไม่สามารถจับประเด็นเชื่อมโยงรายละเอียด เหตุการณ์ได้ ไม่สามารถทำงานตามเป้าหมายได้ อาการแสดงที่พบเช่น สับสน ปวดศีรษะรุนแรง เวียนศีรษะ คลื่นไส้อาเจียน นอนไม่ไหลับ หายใจตื้นและเร็ว (Hyperventilation) ใจสั่น หัวใจเต้นเร็ว เจ็บหน้าอก ความ ดันโลหิตสูง"
+            },
+            {
+                id: 30,
+                text: "ผู้ป่วยมีอาการปวดศีรษะ นอนไม่หลับ หงุดหงิดง่าย รับประทานอาหารได้น้อย ท้องผูก พูดถึงเรื่อง ที่ตนเองถูกลดเงินเดือนลง เนื่องจากบริษัทประสบปัญหาขาดทุน การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "เปิดโอกาสให้เล่าความไม่สบายใจ" },
+                    { id: 2, text: "เบี่ยงเบนให้ผู้ป่วยสนทนาเรื่องอื่น" },
+                    { id: 3, text: "แนะนำให้ครอบครัวหารายได้เสริม" },
+                    { id: 4, text: "จัดกิจกรรมสันทนาการให้คลายความเครียด" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> เปิดโอกาสให้เล่าความไม่สบายใจ<br><br><strong>เหตุผล:</strong> ผู้ป่วยมีความเครียดในระดับปานกลาง หลักการให้การพยาบาล คือ ให้ระบาย ความรู้สึกไม่สบายใจที่ เกิดขึ้น เพื่อให้ผู้ป่วยคลายความเครียด"
+            },
+            {
+                id: 31,
+                text: "หญิงไทยดูแลสามีภายหลังประสบอุบัติเหตุ ไม่รู้สึกตัวจากภาวะสมองตาย ร่างกายไม่ตอบสนองต่อการกระตุ้นเป็นเวลา 1 สัปดาห์ จึงไปบนบานกับศาลพระภูมิในโรงพยาบาลว่าหากสามีฟื้นขึ้น จะบวชชี 1 เดือน เป็นการตอบสนองต่อภาวะสูญเสียระยะใด",
+                choices: [
+                    { id: 1, text: "ระยะปฏิเสธ (Denial)" },
+                    { id: 2, text: "ระยะโกรธ (Anger)" },
+                    { id: 3, text: "ระยะต่อรอง (Bargaining)" },
+                    { id: 4, text: "ระยะซึมเศร้า (Depression)" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> ระยะต่อรอง (Bargaining)<br><br><strong>เหตุผล:</strong> การตอบสนองต่อการสูญเสียในระยะต่อรอง ผู้สูญเสียจะต่อรองกับแพทย์ เพื่อน หรือครอบครัวเพื่อให้ ได้รับการรักษาให้ดีขึ้น อาจจะบนบานกับสิ่ง ศักดิ์สิทธิ์ ว่าถ้าหายจากการเจ็บป่วยจะทำบุญใหญ่จะทำให้ผู้ สูญเสียมี ความหวังขึ้น"
+            },
+            {
+                id: 32,
+                text: "ผู้ป่วยเข้ารับการรักษา ภายหลังลูกชายวัย 3 ขวบ เสียชีวิตจากอุบัติเหตุ ร้องไห้ทั้งวัน ไม่รับประทานอาหาร ทุบตีตัวเองที่เป็นต้นเหตุให้ลูกต้องตาย พูดเสมอว่า “แม่อยากตามไปดูแลลูก ลูกอยู่ที่ไหน” กิจกรรมการพยาบาลอันดับแรก คือข้อใด",
+                choices: [
+                    { id: 1, text: "ส่งเสริมคุณค่าในตนเองและตั้งเป้าหมายชีวิต" },
+                    { id: 2, text: "ประเมินความคิดฆ่าตัวตายและป้องกันการฆ่าตัวตาย" },
+                    { id: 3, text: "ดูแลให้ผู้ป่วยรับประทานอาหารและพักผ่อนอย่างเพียงพอ" },
+                    { id: 4, text: "แนะนำการดูแลตนเองด้านร่างกายและจิตใจภายหลังสูญเสียลูก" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ประเมินความคิดฆ่าตัวตายและป้องกันการฆ่าตัวตาย<br><br><strong>เหตุผล:</strong> คำพูดของผู้ป่วยเป็นสัญญาณเตือนของการมีความคิดทำร้ายตัวเอง หรือ ฆ่าตัวตาย พยาบาลจึงต้องมี การประเมินความคิดฆ่าตัวตายและป้องกัน การฆ่าตัวตาย"
+            },
+            {
+                id: 33,
+                text: "หญิงไทย 2 เดือนก่อนแต่งงาน เพื่อนชายตีตัวออกห่างไปมีผู้หญิงอื่น เริ่มซึม แววตาเศร้าหมอง ไม่สนใจกิจวัตรประจำวัน ไม่ยอมพูดกับผู้อื่น แยกตัวอยู่ในห้อง นอนไม่หลับ ผู้ป่วยมีอาการเศร้าโศกในระดับใด",
+                choices: [
+                    { id: 1, text: "Mild Depression" },
+                    { id: 2, text: "Moderate Depression" },
+                    { id: 3, text: "Severe Depression" },
+                    { id: 4, text: "Transient Depression" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> Moderate Depression<br><br><strong>เหตุผล:</strong> Moderate Depression เป็นอาการซึมเศร้าไม่สนใจกิจวัตรประจำวัน ไม่ยอมพูด กับผู้อื่น แยกตัวอยู่ ในห้อง นอนไม่หลับ แต่ยังไม่มีอาการทำร้ายตนเอง"
+            },
+            {
+                id: 34,
+                text: "ชายอายุ 35 ปี เป็นอัมพาตส่วนล่างของร่างกายจากอุบัติเหตุ ภรรยาพาลูกหนีไป ต้องอยู่ตามลำพัง รู้สึกท้อแท้กับชีวิต มีปัญหาการเงิน ไม่อยากมีชีวิตอยู่ การวินิจฉัยทางการพยาบาลที่สำคัญที่สุด คือข้อใด",
+                choices: [
+                    { id: 1, text: "รู้สึกไร้คุณค่า เนื่องจากสูญเสียภาพลักษณ์" },
+                    { id: 2, text: "มีภาวะซึมเศร้า เนื่องจากขาดแรงสนับสนุนทางสังคม" },
+                    { id: 3, text: "เสี่ยงต่อการฆ่าตัวตาย เนื่องจากสูญเสียคุณค่าในตนเอง" },
+                    { id: 4, text: "เสี่ยงต่อภาวะซึมเศร้า เนื่องจากการเผชิญปัญหาไม่เหมาะสม" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> เสี่ยงต่อการฆ่าตัวตาย เนื่องจากสูญเสียคุณค่าในตนเอง<br><br><strong>เหตุผล:</strong> การพยาบาลบุคคลที่มีภาวะซึมเศร้าในระยะรุนแรง (Severe Depression) ที่สำคัญคือ การประเมิน พฤติกรรมและสภาพปัญหาโดย การสังเกตพฤติกรรม วิธีการ การวางแผนของผู้คิดทำร้ายตนเอง สังเกต การ พูด ถ้าพูดเกี่ยวกับความตาย การจากเสมอๆ ประวัติเคยทำร้าย ตนเองมาก่อน และผู้ป่วยมีอาการซึมเศร้าและ เปลี่ยนเป็นดีขึ้นอย่าง รวดเร็วต้องระวังเป็นพิเศษ ข้อวินิจฉัยทางการพยาบาลที่เหมาะสม คือ เสี่ยงต่อการฆ่า ตัวตายเนื่องจากตัวเองไร้ค่า"
+            },
+            {
+                id: 35,
+                text: "ผู้สูงอายุรู้สึกไม่มีความสุข นอนไม่หลับ เบื่ออาหาร ไม่อยากทำกิจกรรมอย่างที่เคยทำ บอกขอโทษลูกบ่อยๆ ที่ต้องเป็นภาระ การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "พูดคุยให้กำลังใจ และร่วมวางแผนแก้ไขปัญหาที่เกิดขึ้น" },
+                    { id: 2, text: "สร้างสัมพันธภาพ เพื่อผ่อนคลายความเครียดลดความกังวล" },
+                    { id: 3, text: "เปิดโอกาสให้พูดคุยถึงความรู้สึกและเสริมสร้างคุณค่าในตนเอง" },
+                    { id: 4, text: "ส่งเสริมให้ทำกิจกรรมและดูแลให้ได้รับสารน้ำ อาหารอย่างเพียงพอ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> เปิดโอกาสให้พูดคุยถึงความรู้สึกและเสริมสร้างคุณค่าในตนเอง<br><br><strong>เหตุผล:</strong> หลักการพยาบาลผู้ป่วยที่ภาวะซึมเศร้า คือ การเปิดโอกาสให้ระบายความรู้สึก พร้อมทั้งเสริมสร้าง กำลังใจ สร้างเป้าหมายและความรู้สึกมีคุณค่าในตนเอง"
+            },
+            {
+                id: 36,
+                text: "ชายวัย 30 ปี ถูกจอดรถขวางหน้าบ้านจึงบีบแตรไล่ ตะโกนด่าหยาบคาย นำปืนออกมาขู่คู่กรณี กิจกรรมที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "แนะนำให้ออกกำลังกายให้พลังงานความโกรธถูกใช้อย่างสร้างสรรค์" },
+                    { id: 2, text: "จัดกิจกรรมที่เสริมสร้างสมาธิ ที่ช่วยให้เกิดสติรู้เท่าทันอารมณ์ตนเอง" },
+                    { id: 3, text: "ให้ความรู้เกี่ยวกับความโกรธและฝึกแสดงอารมณ์โกรธอย่างเหมาะสม" },
+                    { id: 4, text: "พูดคุยทำความเข้าใจถึงสัญญาณเตือนอารมณ์โกรธของตนเองและฝึกการควบคุม" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> พูดคุยทำความเข้าใจถึงสัญญาณเตือนอารมณ์โกรธของตนเองและฝึกการควบคุม<br><br><strong>เหตุผล:</strong> วิธีจัดการกับความโกรธที่สำคัญคือ การที่บุคคลจะต้องรู้ตัวก่อนว่าตนเองโกรธ โดยพูดคุยทำความ เข้าใจ ให้รับรู้สัญญาณเตือนอารมณ์โกรธของตนเอง และฝึก ที่จะควบคุมตนเองจากสถานการณ์ที่กระตุ้นให้ เกิดความโกรธ"
+            },
+            {
+                id: 37,
+                text: "หญิงวัย 35 ปี ขณะนั่งทำงานมีอาการใจสั่น หัวใจเต้นแรง แน่นหน้าอก รู้สึกหายใจขัด เวียนศีรษะ มีเหงื่อ ออกมาก ตัวชา ขยับร่างกายไม่ได้ เพื่อนร่วมงานมาช่วยปฐมพยาบาลอยู่นานประมาณ 10 นาที จึงค่อยๆ ดีขึ้น ทำ ให้รู้สึกกลัวว่าจะเกิดอาการเช่นนี้อีก แสดงถึงความผิดปกติข้อใด",
+                choices: [
+                    { id: 1, text: "Panic disorder" },
+                    { id: 2, text: "Phobia disorders" },
+                    { id: 3, text: "Somatoform disorders" },
+                    { id: 4, text: "Generalized Anxiety disorder" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> Panic disorder<br><br><strong>เหตุผล:</strong> จากสถานการณ์พบอาการ Panic disorders มีลักษณะสำคัญ 4 ประการ คือ 1) มี Panic attack ที่มี อาการต่อไปนี้ขึ้นอย่างเฉียบพลัน แน่นหน้าอก ใจสั่น กลัว หายใจไม่ออก เวียนศีรษะ จุกแน่นท้อง มือเย็น เท้า เย็น ใจเต้นแรง รู้สึกเหมือนจะควบคุมตัวเองไม่ได้ คล้ายกำลัง จะตายหรือจะเป็นบ้า มีลักษณะเริ่มเป็นอย่าง รุนแรงและรวดเร็ว โดยถึงจุดสูงสุดภายใน 10 นาที แล้วความรุนแรงจะค่อยๆลดลงจนหายไปภายใน 60 นาที 2) เกิดอาการบ่อยหรือหาก เป็นเพียง 1 ครั้งก็จะทำให้ผู้ป่วยมีอาการกลัวว่าจะเป็นซ้ำ 3) ผู้ป่วยไม่สามารถคาด ล่วงหน้าได้ ว่าจะเกิด Panic attack ขึ้นอีกครั้งเมื่อไหร่ (Unexpected) 4) อาการทั้งหมดนี้ต้องไม่ได้เกิด จาก สารต่างๆ โรค หรือสามาเหตุทางกายอื่นๆ ซึ่งอาจทำให้เกิดอาการ Panic"
+            },
+            {
+                id: 38,
+                text: "หญิงที่สูญเสียสามีและลูกจากอุบัติเหตุทางรถยนต์ ในขณะที่ตัวเองรอดชีวิต เมื่อ 2 เดือนก่อน ปัจจุบันยังมีอาการตกใจง่ายเมื่อได้ยินเสียงดัง รู้สึกผิดและหวาดกลัวทุกครั้งที่นั่งรถ การช่วยเหลือที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ปลอบใจและพูดให้รู้สึกว่ายังมีค่าสำหรับคนอื่น" },
+                    { id: 2, text: "ช่วยให้ผู้ป่วยยอมรับความจริงและวางแผนดำเนินชีวิตใหม่" },
+                    { id: 3, text: "ประเมินความคิดการฆ่าตัวตายและดูแลจัดสิ่งแวดล้อมให้ปลอดภัย" },
+                    { id: 4, text: "สนับสนุนให้เข้าร่วมกลุ่มจิตบำบัดในการป้องกันการเกิดโรคซึมเศร้า" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ช่วยให้ผู้ป่วยยอมรับความจริงและวางแผนดำเนินชีวิตใหม่<br><br><strong>เหตุผล:</strong> Post Traumatic Stress Disorder (PTSD) คือภาวะเครียดภายหลังการเผชิญเหตุการณ์ สะเทือนใจที่ รุนแรง หลังเกิดเหตุการณ์ไปแล้ว 1 เดือนจะพบอาการเด่น คือ เห็นภาพ เหตุการณ์ที่เคยเกิดขึ้นซ้ำๆหรือฝัน เห็น ตื่นกลัวว่าเหตุการณ์นั้นๆจะเกิดขึ้นอีก พยายาม หลีกเลี่ยงสิ่งที่ทำให้คิดถึงเหตุการณ์ที่เคยเกิด มีการ เปลี่ยนแปลงอาการในทางลบ และอาจพบ อาการไม่มีสมาธิ นอนไม่ค่อยหลับ เบื่ออาหารได้ ปัญหาหลักของ ผู้ป่วยคือ มีอาการหวาดกลัว จากการได้รับความกระทบ กระเทือนทางจิตใจ แนวทางการพยาบาลที่สำคัญคือ การช่วยให้ ผู้ป่วยมีอาการหวาดกลัวลดลง สามารถรับรู้ปัญหาที่กระทบ กระเทือนจิตใจและสามารถ ดำเนิน ชีวิตของตนอย่างมีเป้าหมายต่อไป"
+            },
+            {
+                id: 39,
+                text: "หญิงไทยอาชีพแม่บ้าน มาโรงพยาบาลด้วยอาการเป็นลมหมดสติขณะไปร่วมงานแต่งงาน สามีให้ข้อมูลว่า ภรรยามักจะปฏิเสธที่จะออกไปในที่แปลกใหม่ เมื่อต้องพบกับคนแปลกหน้าจะกระวนกระวาย ใจสั่น รู้สึกเหมือนจะควบคุมตัวเองไม่ได้ ร้องขอให้พากลับบ้าน การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ฝึกผ่อนคลายด้วยการหายใจ" },
+                    { id: 2, text: "กระตุ้นให้ผู้ป่วยระบายความรู้สึกไม่สบายใจ" },
+                    { id: 3, text: "แนะนำให้หลีกเลี่ยงการพบปะกับคนแปลกหน้า" },
+                    { id: 4, text: "สะท้อนความคิดที่ส่งผลให้เกิดความกังวลและหลีกหนี" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> สะท้อนความคิดที่ส่งผลให้เกิดความกังวลและหลีกหนี<br><br><strong>เหตุผล:</strong> การบำบัดโรคกลัวสังคมด้วยวิธี CBT (Cognitive Behavior Therapy) หรือการบำบัดด้วย การรับรู้ พฤติกรรมถือว่าเป็นแนวทางการรักษาโรคกลัวการเข้าสังคมที่เหมาะสมมาก โดยวิธี นี้จะพยายามโน้มน้าว ผู้ป่วยให้เปลี่ยนความคิด ปรับพฤติกรรมและเรียนรู้ที่จะเกิดปัญหา อาการกลัวสังคมของตัวเอง เพื่อให้เขารู้สึก ประหม่าและวิตกกังวลน้อยลง รวมทั้งเปิดโอกาส เรียนรู้การเข้าสังคมมากขึ้นด้วย โดยเริ่มต้นการใช้วิธีการปรับ ทัศนคติและพฤติกรรม บางอย่าง เป็นอีกหนึ่งแนวทางบำบัดที่ช่วยให้คนที่มีอาการหวาดกลัวสังคมมีชีวิตที่เป็น ปกติ สุขมากขึ้น"
+            },
+            {
+                id: 40,
+                text: "ชายอายุ 30 ปี ถูกย้ายให้รับตำแหน่งใหม่ หลังจากทำงานได้ 2 เดือน เริ่มนอนไม่หลับ หงุดหงิดง่าย ขาดงานบ่อย โดยอ้างว่าป่วย ไม่ทำงานที่มอบหมาย มีปากเสียงทะเลาะกับเพื่อนร่วมงาน การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ฝึกสติให้รู้เท่าทันและจัดการกับอารมณ์ของตนเอง" },
+                    { id: 2, text: "สอนทักษะการสื่อสารและปรับความเข้าใจกับเพื่อนร่วมงาน" },
+                    { id: 3, text: "ให้ระบายความรู้สึกและเรียนรู้วิธีการจัดการปัญหาที่เหมาะสม" },
+                    { id: 4, text: "ให้วิเคราะห์ลักษณะงานที่ตนเองถนัดและหาสถานที่ทำงานใหม่ที่เหมาะสม" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> ให้ระบายความรู้สึกและเรียนรู้วิธีการจัดการปัญหาที่เหมาะสม<br><br><strong>เหตุผล:</strong> Adjustment Disorder มีลักษณะสำคัญของโรค คือ ผู้ป่วยมีอาการทางอารมณ์ หรือ พฤติกรรมที่ ตอบสนองต่อปัญหาทางจิตใจ หรือความเครียด และส่งผลให้ผู้ป่วยเกิดความทุกข์ ใจมากผิดปกติ หรือมีปัญหา ทางด้านกิจกรรมเกี่ยวกับสังคม หน้าที่การงาน หรือการเรียน โดยมีอาการภายในเวลา 3 เดือนหลังจากที่มี ปัญหา และโดยทั่วไปอาการจะหมดไปภายใน 6 เดือน การดูแลรักษาผู้ป่วยใช้การทำจิตบำบัด ให้ผู้ป่วยระบาย ความรู้สึก และแนะนำการ จัดการกับปัญหาที่เหมาะสม อาจให้ยาในกรณีที่มีอาการรุนแรง"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-violet-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextIcon = document.getElementById('next-icon');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextIcon.style.display = 'none';
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextIcon.style.display = 'block';
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-violet-600 text-white font-bold hover:bg-violet-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-violet-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
